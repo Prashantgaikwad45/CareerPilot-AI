@@ -1,43 +1,39 @@
 # CareerPilot-AI
 
-CareerPilot AI
+A lightweight Streamlit web app that provides career guidance by authenticating with **IBM Cloud IAM** and calling the **IBM Granite** model (`ibm/granite-4-h-small`) on **IBM watsonx.ai** via REST API.
 
-Overview
-
-CareerPilot AI is a career guidance web application built using Streamlit and IBM watsonx.ai. It uses the IBM Granite foundation model to provide personalized career advice based on user questions.
-
-Features
-
-- AI-powered career guidance
-- Interactive web interface using Streamlit
-- IBM Granite foundation model integration
-- Secure authentication using IBM IAM API
-- Environment variables for secure credential management
-
-Technologies Used
-
+## Tech Stack
 - Python
 - Streamlit
-- IBM watsonx.ai
-- IBM Granite Model
-- REST API
-- python-dotenv
+- `requests` (direct IAM + watsonx.ai REST calls)
+- `python-dotenv`
+- IBM Cloud IAM & IBM watsonx.ai (`ibm/granite-4-h-small`)
 
-How to Run
+## Project Structure
+```text
+├── app.py             # Streamlit UI, IAM token request, watsonx chat REST call
+├── requirements.txt   # Python dependencies
+├── .env.example       # Template for required environment variables
+└── .gitignore
+```
 
-1. Clone the repository.
-2. Install the required packages:
+## Setup & Run
+1. Install dependencies:
+   ```bash
    pip install -r requirements.txt
-3. Create a ".env" file with your IBM Cloud credentials.
-4. Run the application:
+   ```
+2. Copy `.env.example` to `.env` and fill in your IBM Cloud credentials:
+   ```env
+   IBM_API_KEY=your_ibm_cloud_api_key
+   IBM_PROJECT_ID=your_watsonx_project_id
+   ```
+3. Launch the app:
+   ```bash
    streamlit run app.py
+   ```
 
-Project Structure
-
-- "app.py" – Main Streamlit application
-- "requirements.txt" – Python dependencies
-- ".env" – IBM credentials (not included in the repository)
-
-Author
-
-Prashant Gaikwad
+## Current Limitations
+- Requires valid IBM Cloud credentials (`IBM_API_KEY` and `IBM_PROJECT_ID`) to return model responses.
+- Endpoint region is hardcoded to `us-south` (`https://us-south.ml.cloud.ibm.com/ml/v1/text/chat?version=2023-05-29`).
+- Single-turn prompt/response flow (no conversation memory, system prompt, or request timeout configured yet).
+- Dependency fix note: `requirements.txt` previously listed unused `ibm-watsonx-ai` and omitted `requests`.
